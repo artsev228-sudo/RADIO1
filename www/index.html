@@ -195,6 +195,58 @@ body.light .setIco{background:rgba(0,0,0,.05)}
 .eqBand .hz{width:48px;font-size:12px;color:var(--muted);font-weight:700;flex:0 0 auto}
 .eqBand input{flex:1}
 .almInput{background:#1c1c28;color:#fff;border:1px solid #2a2a3a;border-radius:10px;padding:8px 10px;font-size:14px;outline:none}select.almInput{min-width:140px}body.light .almInput{background:#fff;color:#111;border-color:#ddd}#almBody .setRow{opacity:1}
+#installHint,[hidden]{display:none!important}
+#favCount,#sleepMini{color:var(--accent);font-variant-numeric:tabular-nums;font-size:12px}
+#applyAlarm,#allowAlarm{background:linear-gradient(110deg,var(--accent),var(--accent2));color:#080913;font-weight:750;text-align:center}
+#almStation{width:53%;min-width:0}#almSub{line-height:1.45;overflow-wrap:anywhere}
+#almBody .setRow{flex-wrap:wrap}#almBody .seg{margin-left:auto}
+.big{overflow-y:auto}.big>*:not(.coverWrap){flex-shrink:0}.timerRow{gap:5px}.tBtn{padding:9px 10px}.timerLbl{font-variant-numeric:tabular-nums}
+.station .fav{box-sizing:content-box;padding:10px;right:3px;top:3px}.tabs{gap:19px}
+body.light .toast{color:white}
+@media(max-height:700px){.coverWrap{min-height:180px}.big{padding-bottom:18px}}
+#eqPanel{z-index:89}
+#eqPanel .setWrap{max-width:530px}
+#eqPanel .eqPresets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 16px}
+#eqPanel .eqp,.chip15,#weekdays button{font:inherit;font-size:13px;font-weight:650;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--txt);padding:11px 6px;opacity:1}
+#eqPanel .eqp.on,#weekdays button.on,#eqQuick.chosen,.chip15.primary{background:linear-gradient(115deg,#57e6eb,#a4a8ff);border-color:transparent;color:#090c1b}
+#eqPanel .eqp:last-child:nth-child(odd){grid-column:span 2}
+#eqBands{display:flex;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:17px 6px;margin:8px 0 14px;position:relative;--rail:clamp(125px,25vh,220px)}
+#eqBands:before{content:'';position:absolute;left:5%;right:5%;height:1px;top:50%;background:var(--line)}
+.rail{display:flex;align-items:center;flex-direction:column;flex:1;min-width:0;gap:8px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.rail output,.rail b{height:17px;line-height:17px}
+.rail output{color:#55dae5}
+.light .rail output{color:#116c8a}
+.rail span{height:var(--rail);width:100%;display:grid;place-items:center;position:relative}
+.rail input[type=range]{position:absolute;width:var(--rail);height:34px;transform:rotate(-90deg);background:linear-gradient(90deg,#897aff,#41ece2 var(--pos),rgba(145,151,192,.22) var(--pos)) center / 100% 6px no-repeat;touch-action:none;margin:0}
+.rail input::-webkit-slider-thumb{box-shadow:0 0 0 3px #4ccfdd,0 0 18px #3bced9;border:2px solid #112043}
+#spectrum{display:flex;align-items:center;justify-content:center;gap:3px;height:32px;position:absolute;bottom:2px;z-index:4;pointer-events:none}
+#spectrum i{height:100%;width:4px;border-radius:4px;background:linear-gradient(#ba98ff,#58ebe2);transform:scaleY(.06);transition:transform 90ms linear;box-shadow:0 0 6px #05061470}
+#artSwipe{touch-action:pan-y;min-height:clamp(195px,32vh,332px);padding-bottom:32px}
+#artSwipe .cover{width:min(60vw,29vh,275px)}
+#artSwipe .rings{width:min(68vw,32vh,310px)}
+#artSwipe .rings.r2{width:min(75vw,36vh,340px)}
+.bigTop .ttl{font-size:10px;letter-spacing:1px}
+#quality{font-size:12px;margin:6px auto 0;max-width:85%;padding:5px 12px;display:block}
+#sleepForm,.split15,#weekdays{display:flex;gap:8px;align-items:center;justify-content:center;position:relative;z-index:3}
+#sleepForm{margin-top:8px}
+#sleepMinutes{width:100px}
+.split15>*{flex:1}
+.split15{margin:10px 0}
+#weekdays{justify-content:space-between;margin:9px 0;gap:4px}
+#weekdays button{flex:1;padding:13px 0}
+#segRepeat{width:100%}#segRepeat button{flex:1;white-space:nowrap;padding:9px 3px;font-size:12px}
+#wakeFade{width:24px;height:24px;accent-color:#36c8d1}
+#ringControls{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:92;padding:14px 14px 3px;background:#151728;color:white;border:1px solid #585875;box-shadow:0 8px 50px #0009;border-radius:20px;text-align:center}
+#ringControls .chip15:not(.primary){color:white}
+.dragFav{position:absolute;z-index:6;left:6px;top:6px;background:#111426aa;color:white;line-height:1;border:1px solid #ffffff3b;border-radius:13px;width:40px;height:40px;touch-action:none;font-size:23px}
+.station.sorting{opacity:.55}.station.target{outline:3px solid #61e6e2;outline-offset:2px}
+body.listview .station:has(.dragFav) .info{padding-left:14px}
+#timerLabel{font-size:11px}
+#customTimer{height:34px;padding:6px 12px}
+.timerRow .tBtn{padding:9px 8px}
+@media(max-width:365px){.bigTop .ttl{display:none}.big{padding-left:13px;padding-right:13px}}
+@media(max-height:760px){.controls{margin-top:7px}.bigVol{margin-top:12px}.bigName{font-size:21px}.bigStatus{margin-top:5px}.timerRow{margin-top:9px}}
+
 </style>
 </head>
 <body>
@@ -204,11 +256,12 @@ body.light .setIco{background:rgba(0,0,0,.05)}
     <div><h1>Радио</h1><div class="sub">Слушай онлайн — где угодно</div></div>
     <div class="hdrBtns"><button class="hbtn" id="settingsBtn" aria-label="настройки">⚙</button></div>
   </header>
+  <button class="setBtn" id="restoreAlarm" hidden>Проверьте будильник после обновления →</button>
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
     <input id="q" type="search" placeholder="Найти станцию: jazz, BBC, Europa Plus…" autocomplete="off">
   </div>
-  <div class="tabs"><div class="tab active" data-tab="featured">Подборка</div><div class="tab" data-tab="popular">Популярное</div><div class="tab" data-tab="foreign">Зарубежные</div><div class="tab" data-tab="history">История</div><div class="tab" data-tab="favs">Избранное</div></div>
+  <div class="tabs"><div class="tab active" data-tab="featured">Подборка</div><div class="tab" data-tab="favs">Избранное <span id="favCount"></span></div><div class="tab" data-tab="popular">Популярное</div><div class="tab" data-tab="foreign">Зарубежные</div><div class="tab" data-tab="history">История</div></div>
   <div class="chips" id="chips"></div>
   <div id="list"></div>
   <div class="hint" id="installHint">💡 Добавь на главный экран, чтобы пользоваться как приложением:<br>iPhone — «Поделиться» → «На экран Домой». Android — меню ⋮ → «Добавить на главный экран».</div>
@@ -218,7 +271,7 @@ body.light .setIco{background:rgba(0,0,0,.05)}
   <div class="pInner">
     <div class="pArt" id="pArt"></div>
     <div class="pMeta"><div class="pName" id="pName">—</div><div class="pState" id="pState"><span class="live"></span> в эфире</div></div>
-    <button class="pBtn" id="pBtn" aria-label="play"><svg id="icoPlay" viewBox="0 0 24 24" fill="#07070c"><path d="M8 5v14l11-7z"/></svg></button>
+    <span id="sleepMini"></span><button class="pBtn" id="pBtn" aria-label="play"><svg id="icoPlay" viewBox="0 0 24 24" fill="#07070c"><path d="M8 5v14l11-7z"/></svg></button>
   </div>
 </div>
 <div class="big" id="big">
@@ -226,12 +279,13 @@ body.light .setIco{background:rgba(0,0,0,.05)}
     <button class="iconBtn" id="bClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="ttl">Сейчас играет</div>
     <div style="display:flex;gap:8px">
+    <button id="eqQuick" class="iconBtn" aria-label="Эквалайзер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4v7m0 5v4m7-16v2m0 5v9m7-16v10m0 4v2M2 13h6m1-5h6m1 8h6"/></svg></button>
     <button class="iconBtn" id="bShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
     <button class="iconBtn" id="bFav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 6.6a5 5 0 0 0-7.1 0L12 8.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 22l8.8-8.3a5 5 0 0 0 0-7.1z"/></svg></button>
     </div>
   </div>
-  <div class="coverWrap"><div class="rings r2"></div><div class="rings"></div><div class="cover" id="bCover"><span class="ltr">?</span><span class="hole"></span></div></div>
-  <div class="bigInfo"><div class="bigName" id="bName">—</div><div class="bigGenre" id="bGenre"></div><div class="bigStatus" id="bStatus"><span class="live"></span> в эфире</div></div>
+  <div class="coverWrap" id="artSwipe"><div id="spectrum" hidden aria-hidden="true"></div><div class="rings r2"></div><div class="rings"></div><div class="cover" id="bCover"><span class="ltr">?</span><span class="hole"></span></div></div>
+  <div class="bigInfo"><div class="bigName" id="bName">—</div><div class="bigGenre" id="bGenre"></div><select hidden class="almInput" id="quality" aria-label="Качество потока"></select><div class="bigStatus" id="bStatus"><span class="live"></span> в эфире</div></div>
   <div class="findRow" id="findRow" style="display:none"></div>
   <div class="controls">
     <button class="cBtn" id="bPrev"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
@@ -239,8 +293,10 @@ body.light .setIco{background:rgba(0,0,0,.05)}
     <button class="cBtn" id="bNext"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg></button>
   </div>
   <div class="bigVol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><input id="vol" type="range" min="0" max="100" value="80"></div>
-  <div class="timerRow"><div class="timerLbl">⏱ Таймер сна</div><button class="tBtn active" data-min="0">Выкл</button><button class="tBtn" data-min="15">15м</button><button class="tBtn" data-min="30">30м</button><button class="tBtn" data-min="45">45м</button><button class="tBtn" data-min="60">60м</button><button class="tBtn" data-min="90">90м</button></div>
+  <div class="timerRow"><div class="timerLbl" id="timerLabel">Таймер сна</div><button class="tBtn active" data-min="0">Выкл</button><button class="tBtn" data-min="5">5м</button><button class="tBtn" data-min="15">15м</button><button class="tBtn" data-min="30">30м</button><button class="tBtn" data-min="45">45м</button><button class="tBtn" data-min="60">60м</button><button class="tBtn" data-min="90">90м</button><button class="chip15" id="customTimer">Своё</button></div>
+  <form hidden id="sleepForm"><input class="almInput" id="sleepMinutes" type="number" inputmode="numeric" min="1" max="720" value="20" required><span>мин</span><button class="chip15 primary" type="submit">Запустить</button></form>
 </div>
+<div id="ringControls" hidden><strong>Будильник</strong><div class="split15"><button class="chip15 primary" id="later">Ещё 5 минут</button><button class="chip15" id="stopWake">Остановить</button></div></div>
 <div class="toast" id="toast"></div>
 <div class="settings" id="settings">
   <div class="setWrap">
@@ -258,16 +314,24 @@ body.light .setIco{background:rgba(0,0,0,.05)}
 
     <div class="setSec">Будильник</div>
     <div class="setRow"><span class="setIco">⏰</span><div class="setTx"><div class="lab">Будильник</div><div class="sub2" id="almSub">Выключен</div></div><div class="seg" id="segAlarm"><button data-a="off">Выкл</button><button data-a="on">Вкл</button></div></div>
+    <button id="cancelNap" class="setBtn" hidden>Отменить повтор</button>
     <div id="almBody" style="display:none">
       <div class="setRow"><span class="setIco">🕐</span><div class="setTx"><div class="lab">Время</div><div class="sub2">Когда включить радио</div></div><input type="time" id="almTime" value="07:00" class="almInput"></div>
       <div class="setRow"><span class="setIco">📻</span><div class="setTx"><div class="lab">Станция</div><div class="sub2">Что играть на будильник</div></div><select id="almStation" class="almInput"></select></div>
-      <div class="setRow"><span class="setIco">🔁</span><div class="setTx"><div class="lab">Повтор</div><div class="sub2">Каждый день или один раз</div></div><div class="seg" id="segRepeat"><button data-r="daily">Каждый день</button><button data-r="once">Один раз</button></div></div>
+      <div class="setRow"><span class="setIco">🔁</span><div class="setTx"><div class="lab">Повтор</div></div><div class="seg" id="segRepeat"><button data-r="once">Один раз</button><button data-r="daily">Ежедневно</button><button data-r="days">По дням</button></div></div>
+      <div id="weekdays" hidden></div>
+      <label class="setRow"><div class="setTx"><div class="lab">Плавное пробуждение</div><div class="sub2">Громкость нарастает за 30 секунд</div></div><input checked type="checkbox" id="wakeFade"></label>
+      <button hidden class="setBtn" id="allowAlarm">Разрешить точные будильники в Android →</button>
+      <button class="setBtn" id="applyAlarm">Сохранить будильник</button>
+      <div class="setAbout">Используется громкость будильника Android. Без связи через 9 секунд включится резервный сигнал. Чтобы остановить звонок, нажмите паузу.</div>
     </div>
 
     <div class="setSec">Дополнительно</div>
     <div class="setRow setRowBtn" id="rowEq"><span class="setIco">🎚️</span><div class="setTx"><div class="lab">Эквалайзер</div><div class="sub2">Настройка звука по частотам</div></div><span class="chev2">›</span></div>
     <div class="setRow"><span class="setIco">🎵</span><div class="setTx"><div class="lab">Трек и обложка</div><div class="sub2" id="trkSub">Показывать название и обложку</div></div><div class="seg" id="segTrk"><button data-k="off">Выкл</button><button data-k="on">Вкл</button></div></div>
 
+    <div class="setSec">Избранное</div><div class="split15"><button id="backupFav" class="chip15">Сохранить в файл</button><button id="restoreFav" class="chip15">Загрузить из файла</button></div>
+    <div class="setAbout">При загрузке новые станции добавятся к вашим. Для изменения порядка перетащите карточку за значок ⠿.</div>
     <div class="setSec">Данные</div>
     <div class="setRow setRowBtn" id="btnRefreshLogos"><span class="setIco">🔄</span><div class="setTx"><div class="lab">Обновить логотипы</div><div class="sub2">Подтянуть свежие иконки станций</div></div><span class="chev2">›</span></div>
     <div class="setRow setRowBtn" id="btnClearHist"><span class="setIco">🗑️</span><div class="setTx"><div class="lab">Очистить историю</div><div class="sub2">Удалить список прослушанных треков</div></div><span class="chev2">›</span></div>
@@ -275,7 +339,7 @@ body.light .setIco{background:rgba(0,0,0,.05)}
 
     <div class="setRow setRowBtn" id="rowRate"><span class="setIco">⭐</span><div class="setTx"><div class="lab">Оценить приложение</div><div class="sub2">Отзыв в RuStore очень помогает проекту</div></div><span class="chev2">›</span></div>
 
-    <div class="setAbout">Радио · 88 станций<br>Версия 1.3.0</div>
+    <div class="setAbout">Радио · Версия 1.5.0</div>
   </div>
 </div>
 <audio id="audio"></audio>
@@ -287,6 +351,7 @@ body.light .setIco{background:rgba(0,0,0,.05)}
     <div class="eqPresets" id="eqPresets"></div>
     <div class="setSec">Частоты</div>
     <div class="eqBands" id="eqBands"></div>
+    <div class="split15"><button id="eqReset" class="chip15">Сбросить</button><button id="eqSave" class="chip15 primary">Сохранить профиль</button></div>
     <div id="eqHint" class="setAbout"></div>
   </div>
 </div>
@@ -297,7 +362,7 @@ var EMBED_COVERS={};(function(){try{RUSSIAN.concat(FEATURED).forEach(function(s)
 function applyStations(ru,fe){try{ru=ru||[];fe=fe||[];[ru,fe].forEach(function(A){A.forEach(function(s){if(s&&!s.cover&&EMBED_COVERS[s.name])s.cover=EMBED_COVERS[s.name];});});RUSSIAN.length=0;Array.prototype.push.apply(RUSSIAN,ru);FEATURED.length=0;Array.prototype.push.apply(FEATURED,fe);}catch(e){}}
 ;(function(){try{var _rc=JSON.parse(localStorage.getItem('radio_remote')||'null');if(_rc&&_rc.ru&&_rc.ru.length){applyStations(_rc.ru,_rc.fe);}}catch(e){}})();
 var REMOTE_STATIONS_URL='https://raw.githubusercontent.com/artsev228-sudo/RADIO1/main/stations.json';
-async function loadRemoteStations(){try{var d=await recGet(REMOTE_STATIONS_URL+'?t='+Math.floor(Date.now()/86400000));if(d&&d.ru&&d.ru.length){var fresh=JSON.stringify({ru:d.ru,fe:d.fe||[]});var cur=localStorage.getItem('radio_remote_raw')||'';localStorage.setItem('radio_remote',JSON.stringify({ru:d.ru,fe:d.fe||[],t:Date.now()}));localStorage.setItem('radio_remote_raw',fresh);if(fresh!==cur){applyStations(d.ru,d.fe||[]);try{if(typeof render==='function')render();}catch(e){}}}}catch(e){}}
+async function loadRemoteStations(){try{var d=await recGet(REMOTE_STATIONS_URL+'?t='+Math.floor(Date.now()/86400000));if(d&&d.ru&&d.ru.length){var fresh=JSON.stringify({ru:d.ru,fe:d.fe||[]});var cur=localStorage.getItem('radio_remote_raw')||'';localStorage.setItem('radio_remote',JSON.stringify({ru:d.ru,fe:d.fe||[],t:Date.now()}));localStorage.setItem('radio_remote_raw',fresh);if(fresh!==cur){applyStations(d.ru,d.fe||[]);POPULAR.splice(0,POPULAR.length,...POP_NAMES.map(n=>RUSSIAN.concat(FEATURED).find(s=>s.name===n)).filter(Boolean));refreshStations();try{if(typeof render==='function')render();}catch(e){}}}}catch(e){}}
 setTimeout(function(){try{loadRemoteStations();}catch(e){}},1500);
 var CATALOG_URL='https://raw.githubusercontent.com/artsev228-sudo/RADIO1/main/catalog.json';
 var CAT=[];
@@ -409,12 +474,50 @@ function matchCat(st,cat){if(!cat||!cat.k)return true;const x=((st.genre||'')+' 
 function inCat(st){return matchCat(st,currentCat());}
 function renderChips(){const box=$('chips');if(searchResults!==null||activeTab==='favs'||activeTab==='history'){box.style.display='none';box.innerHTML='';return;}box.style.display='flex';box.innerHTML=CATS.map(c=>`<div class="chip ${c.n===genreFilter?'active':''}" data-cat="${c.n}">${c.n}</div>`).join('');box.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',function(){genreFilter=ch.dataset.cat;render();}));}
 function toast(m){const el=$('toast');el.textContent=m;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('show');},2600);}
-function setSleep(min){if(sleepT){clearTimeout(sleepT);sleepT=null;}document.querySelectorAll('.tBtn').forEach(function(b){b.classList.toggle('active',(+b.dataset.min)===min);});if(min>0){sleepT=setTimeout(function(){var P=nap();if(P){try{P.pause();}catch(e){}}try{audio.pause();}catch(e){}toast('⏱ Сон: воспроизведение остановлено');setSleep(0);},min*60000);toast('⏱ Таймер сна на '+min+' мин');}}
-function loadFavs(){try{var F=JSON.parse(localStorage.getItem('radio_favs')||'[]');F.forEach(function(s){if(s&&!s.cover&&typeof EMBED_COVERS!=='undefined'&&EMBED_COVERS[s.name])s.cover=EMBED_COVERS[s.name];});return F;}catch(e){return[]}}
-function saveFavs(f){try{localStorage.setItem('radio_favs',JSON.stringify(f.map(function(s){var c=Object.assign({},s);if(c.cover&&(''+c.cover).indexOf('data:')===0)delete c.cover;return c;})))}catch(e){}}
+
+let sleepEnd=0,chosen=0;
+function drawSleep(){
+ const sec=Math.max(0,Math.ceil((sleepEnd-Date.now())/1000));
+ const clock=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+ $('timerLabel').textContent=sec?'До остановки · '+clock:'Таймер сна';
+ $('sleepMini').textContent=sec?'☾ '+clock:'';
+ document.querySelectorAll('.tBtn').forEach(b=>b.classList.toggle('active',+b.dataset.min===(sec?chosen:0)));
+}
+function readSleep(r){sleepEnd=Date.now()+r.remaining;chosen=r.minutes;drawSleep();}
+async function setSleep(min){
+ try{
+   if(Number.isInteger(min)&&min>=0&&min<=720){
+    const r=await alarmAPI().sleep({minutes:min});readSleep(r);
+    toast(min?'Остановка через '+min+' мин · плавно за 30 с':'Таймер выключен');
+   }
+ }catch(e){toast('Не удалось установить таймер');}
+}
+setInterval(()=>{if(!document.hidden&&sleepEnd)drawSleep()},1000);
+function loadFavs(){
+ try{
+  return JSON.parse(localStorage.getItem('radio_favs')||'[]').filter(s=>s&&s.name).map(s=>{
+   let fresh=RUSSIAN.concat(FEATURED).find(t=>t.name===s.name&&(t.url===s.url||s.catalog));
+   return fresh||Object.assign({},s,{cover:s.cover||EMBED_COVERS[s.name]});
+  });
+ }catch(e){return [];}
+}
+function saveFavs(f){
+ const value=JSON.stringify(f.map(s=>({name:s.name,url:s.url,genre:s.genre,c1:s.c1,c2:s.c2,q:s.q,cover:(s.cover||'').startsWith('data:')?undefined:s.cover,catalog:!!s.catalog||RUSSIAN.concat(FEATURED).some(t=>skey(s)===skey(t))})));
+ try{localStorage.setItem('radio_favs',value);return true;}
+ catch(e){try{localStorage.removeItem('radio_catalog');localStorage.setItem('radio_favs',value);return true;}catch(err){toast('Не удалось сохранить избранное');return false;}}
+}
 function skey(st){return (st&&st.name||'')+'~'+(st&&st.url||'');}
-function isFav(k){return loadFavs().some(s=>skey(s)===k)}
-function toggleFav(st){let f=loadFavs();if(f.some(s=>skey(s)===skey(st)))f=f.filter(s=>skey(s)!==skey(st));else f.unshift({name:st.name,genre:st.genre,url:st.url,c1:st.c1,c2:st.c2,cover:st.cover});saveFavs(f);render();syncFav();}
+let favSet=new Set(loadFavs().map(skey));
+function isFav(k){return favSet.has(k)}
+function toggleFav(st){
+ const old=loadFavs(),remove=isFav(skey(st));
+ const next=remove?old.filter(s=>skey(s)!==skey(st)):[st,...old];
+ if(!saveFavs(next))return;
+ if(activeTab==='favs')currentList=next;
+ render();syncFav();toast(remove?'Удалено из избранного':'Добавлено в избранное');
+ if(window.refreshStations)refreshStations();
+}
+
 const ICONS={play:'<path d="M8 5v14l11-7z"/>',pause:'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'};
 const heart=on=>`<svg class="fav ${on?'on':''}" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M20.8 6.6a5 5 0 0 0-7.1 0L12 8.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 22l8.8-8.3a5 5 0 0 0 0-7.1z"/></svg>`;
 function letter(n){return (n||'?').trim().charAt(0).toUpperCase()}
@@ -474,12 +577,13 @@ async function loadRecordLogos(){
 }
 function prefetchLogos(){var L=RUSSIAN.filter(function(s){return !LOGOS[s.name];});var i=0;(function nx(){if(i>=L.length)return;fetchLogo(L[i++]).then(function(){setTimeout(nx,300);},function(){setTimeout(nx,300);});})();}
 function stationCard(st){
-  const playing=current&&skey(current)===skey(st)&&!audio.paused;
+  const playing=current&&skey(current)===skey(st)&&(nap()?nativePlaying:!audio.paused);
   const pp=playing?`<span class="miniEq"><span></span><span></span><span></span></span>`:`<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
   const bg=(st.cover?`<img class="bg" decoding="async" src="${st.cover}" onload="this.classList.add('on')">`:'')+(LOGOS[st.name]?`<img class="lg${(!st.cover||FIXED_LOGOS[st.name]||LOGOS[st.name].indexOf('favicon')>=0||LOGOS[st.name].indexOf('clearbit')>=0)?' lgc':''}" decoding="async" loading="lazy" src="${LOGOS[st.name]}" onerror="${FIXED_LOGOS[st.name]?`this.onerror=null;this.src='${FIXED_LOGOS[st.name].f}'`:`this.remove()`}">`:'');
-  return `<div class="station ${playing?'playing':''}" style="--c1:${st.c1||'#22d3ee'};--c2:${st.c2||'#a855f7'}" data-key="${encodeURIComponent(skey(st))}">${bg}<div class="shade"></div>${heart(isFav(skey(st)))}<div class="info"><div class="nm">${esc(st.name)}</div><div class="gn">${esc(st.genre||'')}</div></div><div class="pp">${pp}</div></div>`;
+  return `<div class="station ${playing?'playing':''}" style="--c1:${st.c1||'#22d3ee'};--c2:${st.c2||'#a855f7'}" data-key="${encodeURIComponent(skey(st))}">${bg}<div class="shade"></div>${activeTab==='favs'&&searchResults===null?'<button class="dragFav" aria-label="Изменить порядок">⠿</button>':''}${heart(isFav(skey(st)))}<div class="info"><div class="nm">${esc(st.name)}</div><div class="gn">${esc(st.genre||'')}</div></div><div class="pp">${pp}</div></div>`;
 }
-function render(){renderChips();
+function render(){
+ favSet=new Set(loadFavs().map(skey));$('favCount').textContent=favSet.size||'';renderChips();
   if(searchResults!==null){
     if(searchResults==='loading'){listEl.innerHTML='<div class="spinner"></div>';return;}
     if(searchResults.length===0){listEl.innerHTML='<div class="empty">'+(searchErr?'Не удалось загрузить результаты.<br>Проверьте интернет и попробуйте снова.':'Ничего не найдено.<br>Попробуй другое название.')+'</div>';return;}
@@ -498,15 +602,15 @@ function render(){renderChips();
     const favs=loadFavs();
     listEl.innerHTML=favs.length?`<div class="secTitle">Избранное</div><div class="grid">${favs.map(stationCard).join('')}</div>`:'<div class="empty">Пока пусто 🤍<br>Нажми на сердечко у станции, чтобы добавить.</div>';
   }
-  bindCards();
+  bindCards();if(activeTab==='favs')bindOrder();
 }
-function visibleList(){if(Array.isArray(searchResults))return searchResults;if(activeTab==='foreign')return FEATURED.filter(inCat);if(activeTab==='popular')return POPULAR.filter(inCat);if(activeTab==='history')return [];if(activeTab==='favs')return loadFavs();return RUSSIAN.concat(FEATURED).filter(inCat);}
+function visibleList(){if(Array.isArray(searchResults))return searchResults;if(activeTab==='foreign')return FEATURED.filter(inCat);if(activeTab==='popular')return POPULAR.filter(inCat);if(activeTab==='history')return [];if(activeTab==='favs')return loadFavs();return RUSSIAN.filter(inCat);}
 function allKnown(){return [...RUSSIAN,...FEATURED,...loadFavs(),...(Array.isArray(searchResults)?searchResults:[])];}
 function bindCards(){
   listEl.querySelectorAll('.station').forEach(el=>{
     const k=decodeURIComponent(el.dataset.key);
     el.addEventListener('click',e=>{
-      if(e.target.closest('.fav')){const st=allKnown().find(s=>skey(s)===k);if(st)toggleFav(st);return;}
+      if(e.target.closest('.dragFav'))return;if(e.target.closest('.fav')){const st=allKnown().find(s=>skey(s)===k);if(st)toggleFav(st);return;}
       const list=visibleList();const st=list.find(s=>skey(s)===k)||allKnown().find(s=>skey(s)===k);
       if(st){currentList=list;play(st);openBig();}
     });
@@ -547,13 +651,14 @@ async function resolveStream(st){
 function prefetchStreams(){var L=RUSSIAN.filter(function(s){return s.q&&!STREAMS[s.name];});var i=0;(function nx(){if(i>=L.length)return;resolveStream(L[i++]).then(function(){setTimeout(nx,450);},function(){setTimeout(nx,450);});})();}
 function resolveAndPlay(st){if(st._tried)return;st._tried=true;resolveStream(st).then(function(u){if(u&&current===st){audio.src=u;audio.play().catch(function(){});}});}
 async function play(st){
-  haptic(8);current=st;player.classList.add('show');pName.textContent=st.name;
+  haptic(8);alarmPlaying=false;current=st;player.classList.add('show');pName.textContent=st.name;
   pState.innerHTML='<span class="spinner" style="width:13px;height:13px;border-width:2px;margin:0"></span> подключение…';
   pArt.innerHTML=st.cover?`<img src="${st.cover}">`:`<span style="font-weight:800;color:#07070c">${letter(st.name)}</span>`;
   if(st.c1)pArt.style.background=`linear-gradient(135deg,${st.c1},${st.c2||'#a855f7'})`;
-  paintBig(st);render();startNow();beginPlay(st);updateMediaSession(st);if(!nap()&&(!st.url||st.url.length<6)&&st.q)resolveAndPlay(st);
+  paintBig(st);render();if(npTimer){clearInterval(npTimer);npTimer=null;}nowTrack="";nowArtUrl="";beginPlay(st);updateMediaSession(st);if(!nap()&&(!st.url||st.url.length<6)&&st.q)resolveAndPlay(st);
 }
 function paintBig(st){
+  qualityMenu(st);
   bName.textContent=st.name;bGenre.textContent=st.genre||'';
   bStatus.innerHTML='<span class="spinner" style="width:12px;height:12px;border-width:2px;margin:0"></span> подключение…';
   bCover.style.background=`linear-gradient(135deg,${st.c1||'#2dd4ff'},${st.c2||'#a855f7'})`;
@@ -572,8 +677,13 @@ function shareStation(){
   try{ if(navigator.share){ navigator.share({title:'Радио Онлайн',text:txt}).catch(function(){}); return; } }catch(e){}
   try{ navigator.clipboard.writeText(txt); toast('Скопировано'); }catch(e){ toast('Поделитесь: '+current.name); }
 }
-function togglePlay(){if(!current)return;haptic(8);var P=nap();if(P){if(nativePlaying)P.pause();else P.resume();return;}if(audio.paused)audio.play().catch(function(){});else audio.pause();}
-function skip(d){if(!current||!currentList.length)return;let i=currentList.findIndex(s=>skey(s)===skey(current));if(i<0)i=0;i=(i+d+currentList.length)%currentList.length;play(currentList[i]);}
+function togglePlay(){
+ if(!current)return;haptic(8);
+ const P=nap();if(!P){if(audio.paused)audio.play().catch(()=>{});else audio.pause();return;}
+ if(nativePlaying||bufferingNow){requestID++;bufferingNow=false;nativePlaying=false;lastState='';P.pause();uiPaused();}
+ else beginPlay(current);
+}
+function skip(d){if(alarmPlaying)return;if(!current||!currentList.length)return;let i=currentList.findIndex(s=>skey(s)===skey(current));if(i<0)i=0;i=(i+d+currentList.length)%currentList.length;play(currentList[i]);}
 pBtn.addEventListener('click',e=>{e.stopPropagation();togglePlay();});
 player.addEventListener('click',openBig);
 $('bClose').addEventListener('click',closeBig);
@@ -590,7 +700,7 @@ function paintVol(){volEl.style.setProperty('--p',volEl.value+'%');}
 volEl.addEventListener('input',function(){var vv=volEl.value/100;var P=nap();if(P)P.setVolume({v:vv});else audio.volume=vv;try{localStorage.setItem('radio_vol',volEl.value)}catch(e){}paintVol();});
 var savedVol=80;try{var sv=localStorage.getItem('radio_vol');if(sv!==null)savedVol=sv;}catch(e){}
 audio.volume=savedVol/100;volEl.value=savedVol;paintVol();
-function updateMediaSession(st){if(!('mediaSession' in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:st.name,artist:st.genre||'Радио',album:'Radio',artwork:st.cover?[{src:st.cover,sizes:'360x360',type:'image/jpeg'}]:[]});navigator.mediaSession.setActionHandler('play',function(){audio.play()});navigator.mediaSession.setActionHandler('pause',function(){audio.pause()});navigator.mediaSession.setActionHandler('previoustrack',function(){skip(-1)});navigator.mediaSession.setActionHandler('nexttrack',function(){skip(1)});}catch(e){}}
+function updateMediaSession(st){if(nap())return;if(!('mediaSession' in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:st.name,artist:st.genre||'Радио',album:'Radio',artwork:st.cover?[{src:st.cover,sizes:'360x360',type:'image/jpeg'}]:[]});navigator.mediaSession.setActionHandler('play',function(){audio.play()});navigator.mediaSession.setActionHandler('pause',function(){audio.pause()});navigator.mediaSession.setActionHandler('previoustrack',function(){skip(-1)});navigator.mediaSession.setActionHandler('nexttrack',function(){skip(1)});}catch(e){}}
 var SPAL=[['#f43f5e','#a855f7'],['#22d3ee','#3b82f6'],['#3b82f6','#a855f7'],['#10b981','#06b6d4'],['#f59e0b','#ef4444'],['#7c3aed','#db2777'],['#06b6d4','#22d3ee'],['#8b5cf6','#ec4899'],['#0ea5e9','#6366f1'],['#ef4444','#f59e0b'],['#14b8a6','#0ea5e9'],['#d946ef','#8b5cf6']];
 function ghash(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return h;}
 async function doSearch(term){
@@ -634,8 +744,14 @@ if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone
 document.querySelectorAll('.tBtn').forEach(function(b){b.addEventListener('click',function(){setSleep(+b.dataset.min);});});
 render();
 function mw(){try{return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.MediaWidget;}catch(e){return null;}}
-function widgetUpdate(){var pl=mw();if(!pl||!current)return;var art=nowArtUrl?nowArtUrl:(current.cover||'').replace(/^data:image\/[a-z]+;base64,/,'');var ti=nowTrack?nowTrack:current.name;var ar=nowTrack?current.name:(current.genre||'Радио');try{pl.update({title:ti,artist:ar,playing:!audio.paused,art:art});}catch(e){}}
-(function(){function bind(){var pl=mw();if(pl&&pl.addListener){pl.addListener('control',function(d){var a=d&&d.action;if(a==='next'){skip(1);}else if(a==='prev'){skip(-1);}else if(a==='play'){var P=nap();if(P)P.resume();else audio.play();}else if(a==='pause'){var P=nap();if(P)P.pause();else audio.pause();}});pl.addListener('state',function(d){nativePlaying=!!(d&&d.playing);if(nativePlaying){uiPlaying();}else{if(bufferingNow)uiBuffering();else uiPaused();}});pl.addListener('buffering',function(){uiBuffering();});pl.addListener('ready',function(){if(nativePlaying)uiPlaying();});pl.addListener('error',function(){retryPlay();});pl.addListener('track',function(d){try{if(d&&d.title&&TRACKS_ON&&current)setIceTrack(d.title,current);}catch(e){}});pl.addListener('eqinfo',function(d){EQINFO=(d&&d.data)||'';try{eqApplyStored();}catch(e){}try{buildEqUI();}catch(e){}});}else{setTimeout(bind,1000);}}setTimeout(bind,1000);})();
+function widgetUpdate(){if(alarmPlaying||!nativePlaying)return;var pl=mw();if(!pl||!current)return;var art=nowArtUrl?nowArtUrl:(current.cover||'').replace(/^data:image\/[a-z]+;base64,/,'');var ti=nowTrack?nowTrack:current.name;var ar=nowTrack?current.name:(current.genre||'Радио');try{pl.update({title:ti,artist:ar,playing:nativePlaying,art:art});}catch(e){}}
+(function bind(){
+ const p=mw();if(!p){setTimeout(bind,500);return;}
+ p.addListener('sync',()=>refreshNative());
+ p.addListener('control',d=>{if(d.action==='next'||d.action==='prev')skip(d.action==='next'?1:-1);});
+ p.addListener('track',d=>{if(d.title&&TRACKS_ON&&current&&!alarmPlaying)setIceTrack(d.title,current);});
+
+})();
 (function(){
   try{if(localStorage.getItem('radio_theme')==='light')document.body.classList.add('light');if(localStorage.getItem('radio_view')==='list')document.body.classList.add('listview');}catch(e){}
   function upSeg(){var li=document.body.classList.contains('light'),lv=document.body.classList.contains('listview');document.querySelectorAll('#segTheme button').forEach(function(b){b.classList.toggle('on',(b.dataset.t==='light')===li);});document.querySelectorAll('#segView button').forEach(function(b){b.classList.toggle('on',(b.dataset.v==='list')===lv);});}
@@ -655,103 +771,148 @@ function widgetUpdate(){var pl=mw();if(!pl||!current)return;var art=nowArtUrl?no
 setTimeout(prefetchStreams,800);setTimeout(loadRecordLogos,1500);setTimeout(prefetchLogos,2500);
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
 
-/* ===== Будильник (radio alarm) ===== */
-(function(){
-  function alarmPl(){try{return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Alarm;}catch(e){return null;}}
-  var ALLST=[];try{ALLST=(typeof RUSSIAN!=='undefined'?RUSSIAN:[]).concat(typeof FEATURED!=='undefined'?FEATURED:[]);}catch(e){ALLST=[];}
-  var A={on:false,time:'07:00',station:'',daily:true};
-  try{var s=JSON.parse(localStorage.getItem('radio_alarm')||'null');if(s)A=Object.assign(A,s);}catch(e){}
-  var segA=document.getElementById('segAlarm'),segR=document.getElementById('segRepeat'),
-      almTime=document.getElementById('almTime'),almStation=document.getElementById('almStation'),
-      almBody=document.getElementById('almBody'),almSub=document.getElementById('almSub');
-  if(!segA)return;
-  // populate stations
-  if(almStation){almStation.innerHTML=ALLST.map(function(st){return '<option value="'+st.name.replace(/"/g,'')+'">'+st.name+'</option>';}).join('');}
-  if(!A.station&&ALLST.length)A.station=ALLST[0].name;
-  function findSt(name){for(var i=0;i<ALLST.length;i++){if(ALLST[i].name===name)return ALLST[i];}return null;}
-  function nextAt(){
-    var p=(A.time||'07:00').split(':');var h=+p[0]||0,m=+p[1]||0;
-    var n=new Date();var t=new Date();t.setHours(h,m,0,0);
-    if(t.getTime()<=n.getTime())t.setDate(t.getDate()+1);
-    return t;
-  }
-  function fmtSub(){
-    if(!A.on){almSub.textContent='Выключен';return;}
-    var t=nextAt();var dd=(t.getDate()===new Date().getDate())?'сегодня':'завтра';
-    var hh=A.time;var rep=A.daily?'ежедневно':'один раз';
-    almSub.textContent='В '+hh+' · '+dd+' · '+rep+(A.station?(' · '+A.station):'');
-  }
-  function paintSeg(seg,attr,val){if(!seg)return;seg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset[attr]===val);});}
-  function reflect(){
-    paintSeg(segA,'a',A.on?'on':'off');
-    paintSeg(segR,'r',A.daily?'daily':'once');
-    if(almTime)almTime.value=A.time;
-    if(almStation&&A.station)almStation.value=A.station;
-    if(almBody)almBody.style.display=A.on?'block':'none';
-    fmtSub();
-  }
-  function save(){try{localStorage.setItem('radio_alarm',JSON.stringify(A));}catch(e){}}
-  function schedule(){
-    var pl=alarmPl();
-    if(!A.on){if(pl&&pl.cancelAlarm)pl.cancelAlarm();return;}
-    var st=findSt(A.station)||ALLST[0]||{name:A.station,url:''};
-    if(pl&&pl.setAlarm){pl.setAlarm({at:nextAt().getTime(),name:st.name,url:st.url||''});}
-  }
-  function commit(){save();reflect();schedule();}
-  segA.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){A.on=(b.dataset.a==='on');commit();if(A.on)toast&&toast('Будильник установлен на '+A.time);});});
-  if(segR)segR.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){A.daily=(b.dataset.r==='daily');commit();});});
-  if(almTime)almTime.addEventListener('change',function(){A.time=almTime.value||'07:00';commit();});
-  if(almStation)almStation.addEventListener('change',function(){A.station=almStation.value;commit();});
-  reflect();
 
-  // JS fallback (когда приложение открыто): сработать в нужную минуту
-  var lastFired='';
-  setInterval(function(){
-    if(!A.on)return;
-    var d=new Date();var hh=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
-    var key=d.toDateString()+' '+hh;
-    if(hh===A.time&&key!==lastFired){
-      lastFired=key;
-      var st=findSt(A.station);
-      if(st){try{play(st);}catch(e){}}
-      if(!A.daily){A.on=false;commit();}
-    }
-  },15000);
+function alarmAPI(){return window.Capacitor?.Plugins?.Alarm;}
+let alarmPlaying=false,lastState='',lastAlarm=null,alarmEdit=false,refreshID=0,requestID=0;
+function reflectPlayer(r){
+ readSleep(r);
+ $('ringControls').hidden=!r.alarm;
+ if(!r.station)return;
+ const changed=!current||current.name!==r.station||alarmPlaying!==!!r.alarm;
+ alarmPlaying=!!r.alarm;
+ if(changed){
+  current=allKnown().find(s=>s.name===r.station&&s.url===(r.source||r.stream))||allKnown().find(s=>s.name===r.station)||{name:r.station,url:r.source||r.stream,genre:'Радио'};
+  if(!currentList.some(row=>skey(row)===skey(current)))currentList=RUSSIAN.concat(FEATURED);
+  player.classList.add('show');pName.textContent=current.name;pArt.textContent=letter(current.name);
+  if(current.cover){const img=new Image();img.src=current.cover;pArt.replaceChildren(img);}
+  paintBig(current);nowTrack='';nowArtUrl='';
+  if(npTimer){clearInterval(npTimer);npTimer=null;}
+ }
+ lastUrl=r.stream;
 
-  // запуск по будильнику (приложение разбужено нативно)
-  setTimeout(function(){
-    var pl=alarmPl();
-    if(pl&&pl.consumeAlarmLaunch){
-      pl.consumeAlarmLaunch().then(function(r){
-        var nm=r&&r.name;if(!nm)return;
-        var st=findSt(nm)||{name:nm,url:(r&&r.url)||'',q:''};
-        try{play(st);}catch(e){}
-        if(!A.daily){A.on=false;commit();}
-      }).catch(function(){});
-    }
-  },1400);
-})();
+ if(!changed&&r.state===lastState)return;
+ lastState=r.state;
+ nativePlaying=['playing','bell'].includes(r.state);bufferingNow=['retry','buffer'].includes(r.state);
+ if(nativePlaying){
+   uiPlaying();
+   if(alarmPlaying){bStatus.textContent=pState.textContent=r.state==='bell'?'Будильник · резервный сигнал':'Будильник · нажмите паузу для остановки';}
+   else if(!npTimer&&TRACKS_ON)startNow();
+ }else if(bufferingNow){
+   uiBuffering();setPlayIcon(true);
+   if(r.state==='retry')pState.textContent=bStatus.textContent='Переподключение…';
+ }else{
+   if(npTimer){clearInterval(npTimer);npTimer=null;}
+   uiPaused();if(r.state==='error')uiErrorRetry();
+ }
+}
+function refreshStations(){
+ const field=$('almStation'),before=field.value;
+ const options=new Map();
+ loadFavs().concat(RUSSIAN,FEATURED).forEach(s=>{if(s.name&&safeUrl(s.url)&&!options.has(s.name))options.set(s.name,s);});
+ if(lastAlarm?.name&&!options.has(lastAlarm.name)&&safeUrl(lastAlarm.url))options.set(lastAlarm.name,lastAlarm);
+ field.replaceChildren();
+ options.forEach(s=>{const el=new Option((isFav(skey(s))?'♥  ':'')+s.name,s.name);el.dataset.stream=s.url;field.add(el);});
+ if(options.has(before))field.value=before;
+ else if(options.has(lastAlarm?.name))field.value=lastAlarm.name;
+}
 
+function alarmFrom130(r){
+ const old=stored("radio_alarm",null);
+ if(!old||r.migrated||r.at||r.nap||!/^([01]\d|2[0-3]):[0-5]\d$/.test(old.time))return null;
+ const st=allKnown().find(v=>v.name===old.station&&safeUrl(v.url));
+ return {time:old.time,name:old.station||'',url:st?.url||safeUrl(r.oldUrl)||'',days:old.daily===false?0:127,
+         daily:old.daily!==false,enabled:!!old.on&&(old.daily!==false||r.oldAt>Date.now())};
+}
+let migrating=null;
+async function upgradeAlarm(r){
+ const previous=alarmFrom130(r);
+ if(!previous)return r;
+ const saved={...r,...previous};
+ if(!previous.enabled)return saved;
+ if(!r.allowed||!previous.url)return {...saved,needsReview:true};
+ if(!migrating)migrating=alarmAPI().setAlarm({...previous,fade:true}).finally(()=>{migrating=null;});
+ try{return await migrating;}catch(e){return {...saved,needsReview:true};}
+}
+$('restoreAlarm').onclick=()=>{
+ $('settingsBtn').click();
+ setTimeout(()=>$('almSub').scrollIntoView({block:'center',behavior:'smooth'}),250);
+};
+function reflectAlarm(r){
+ $('restoreAlarm').hidden=!r.needsReview;
+ lastAlarm=r;
+ $('cancelNap').hidden=!(r.nap>Date.now());
+ if(r.nap>Date.now())$('cancelNap').textContent='Отменить повтор в '+new Date(r.nap).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+ const on=!!(r.at&&r.allowed&&!r.failed);
+ segSet('segAlarm','a',on||alarmEdit?'on':'off');
+ $('almBody').style.display=on||alarmEdit||r.needsReview?'block':'none';
+ $('allowAlarm').hidden=r.allowed;
+ $('applyAlarm').hidden=!r.allowed;
+ if(!alarmEdit){
+   $('almTime').value=r.time;dayMask=r.days??(r.daily?127:0);
+   repeatMode=dayMask===0?'once':dayMask===127?'daily':'days';paintDays();
+   $('wakeFade').checked=r.fade!==false;refreshStations();
+   if(r.name&&r.url)$('almStation').value=r.name;
+ }
+ $('almSub').textContent=r.needsReview?'Не установлен · проверьте настройки':r.failed?'Ошибка запуска · установите заново':r.at&&!r.allowed?'Нет разрешения':on?
+   new Date(r.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+(' · '+formatDays(r.days??(r.daily?127:0)))+' · '+r.name:
+   alarmEdit?'Требуется подтверждение':'Выключен';
+}
+async function refreshNative(){
+ const id=++refreshID;
+ try{
+   let r=await alarmAPI().status();if(id!==refreshID)return;
+   if(!alarmEdit)r=await upgradeAlarm(r);if(id!==refreshID)return;
+   reflectPlayer(r);reflectAlarm(r);
+ }catch(e){$('almSub').textContent='Не удалось проверить будильник';}
+}
+$('settingsBtn').addEventListener('click',refreshNative);
+$('setClose').addEventListener('click',()=>{alarmEdit=false;refreshNative();});
+$('segAlarm').addEventListener('click',async e=>{
+ const a=e.target.dataset.a;if(!a)return;
+ if(a==='off'){
+  try{const r=await alarmAPI().cancelAlarm();alarmEdit=false;reflectAlarm(r);toast('Будильник выключен');}catch(e){toast('Не удалось отменить будильник');}
+ }else{
+  alarmEdit=true;refreshStations();await refreshNative();
+  $('almBody').scrollIntoView({block:'nearest',behavior:'smooth'});
+ }
+});
+$('segRepeat').addEventListener('click',e=>{if(e.target.dataset.r){alarmEdit=true;repeatMode=e.target.dataset.r;
+ if(repeatMode==='days'&&(dayMask===127||!dayMask))dayMask=31;paintDays();}});
+['almTime','almStation'].forEach(id=>$(id).addEventListener('change',()=>alarmEdit=true));
+$('allowAlarm').onclick=async()=>{try{await alarmAPI().access();}catch(e){toast('Откройте настройки Android → Будильники и напоминания');}};
+$('applyAlarm').onclick=async()=>{
+ const opt=$('almStation').selectedOptions[0],time=$('almTime').value;
+ if(!opt||!time){toast('Выберите станцию и время');return;}
+ try{
+  const days=repeatMode==='days'?dayMask:repeatMode==='daily'?127:0;
+  if(repeatMode==='days'&&!days){toast('Выберите дни недели');return;}
+  const r=await alarmAPI().setAlarm({name:opt.value,url:opt.dataset.stream,time,days,fade:$('wakeFade').checked});
+  alarmEdit=false;reflectAlarm(r);toast('Будильник установлен на '+time);
+ }catch(e){toast(e.message||'Не удалось установить будильник');refreshNative();}
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshNative();});
+window.addEventListener('focus',()=>refreshNative());
+setTimeout(refreshNative,300);
 
 /* ===== Буферизация / Premium / реклама ===== */
 var BUFSEC=2; try{var _b=localStorage.getItem('radio_buffer'); if(_b!==null)BUFSEC=+_b;}catch(e){}
 var TRACKS_ON=true; try{var _t=localStorage.getItem('radio_tracks'); if(_t==='0')TRACKS_ON=false;}catch(e){}
 function isPremium(){return false;} /* задел: позже вернёт статус покупки */
 function nap(){try{var p=mw();return (p&&p.playUrl)?p:null;}catch(e){return null;}}
-var nativePlaying=false, bufferingNow=false, EQINFO='';
+var nativePlaying=false, bufferingNow=false;
 var retryN=0, lastUrl='';
 var netWasPlaying=false;
 function fmtBadge(u){u=u||'';var f=/\.m3u8/i.test(u)?'HLS':(/aac/i.test(u)?'AAC':(/mp3/i.test(u)?'MP3':''));var b=(u.match(/(?:^|[^0-9])(64|96|128|160|192|256|320)(?:[^0-9]|$)/)||[])[1];return (f+(b?(' · '+b+'k'):'')).trim();}
 function logErr(m){try{var L=JSON.parse(localStorage.getItem('radio_errlog')||'[]');L.unshift({m:(''+m).slice(0,160),t:Date.now()});if(L.length>30)L=L.slice(0,30);localStorage.setItem('radio_errlog',JSON.stringify(L));}catch(e){}}
 window.addEventListener('error',function(e){logErr((e&&e.message)||'error');});
 window.addEventListener('unhandledrejection',function(e){logErr('promise: '+((e&&e.reason&&e.reason.message)||(e&&e.reason)||''));});
-window.addEventListener('online',function(){if(current&&netWasPlaying){try{uiBuffering();}catch(e){}retryN=0;beginPlay(current);}});
+window.addEventListener('online',function(){if(!nap()&&current&&netWasPlaying){try{uiBuffering();}catch(e){}retryN=0;beginPlay(current);}});
 function showDiag(){var st=current;var on=navigator.onLine;var L=[];try{L=JSON.parse(localStorage.getItem('radio_errlog')||'[]');}catch(e){}var errs=L.slice(0,6).map(function(x){return '<div style="font-size:11px;color:#f87171;padding:3px 0;border-bottom:1px solid #222">'+new Date(x.t).toLocaleTimeString().slice(0,5)+' · '+x.m+'</div>';}).join('')||'<div style="color:#4ade80;font-size:12px">Ошибок нет</div>';var html='<div style="position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:99999;display:flex;align-items:flex-end" id="diagOv"><div style="background:#14141f;border-top-left-radius:18px;border-top-right-radius:18px;padding:18px 16px 26px;width:100%;max-height:80vh;overflow:auto"><div style="font-size:17px;font-weight:800;margin-bottom:8px">Не играет? Диагностика</div><div style="font-size:13.5px;line-height:1.7;color:#cfd0e0">Сеть: '+(on?'<b style="color:#4ade80">есть</b>':'<b style="color:#f87171">нет</b>')+'<br>Станция: <b>'+(st?st.name:'—')+'</b><br>Формат: '+(st?(fmtBadge(lastUrl||st.url)||'—'):'—')+'</div><div style="margin-top:12px;font-size:12px;color:#9a9bb0">Последние ошибки:</div>'+errs+'<div style="display:flex;gap:8px;margin-top:16px"><button id="diagRetry" style="flex:1;border:0;border-radius:12px;padding:13px;font-weight:800;color:#08080f;background:linear-gradient(135deg,#22d3ee,#a855f7)">Повторить</button><button id="diagClose" style="flex:1;border:1px solid #2a2a3a;border-radius:12px;padding:13px;font-weight:700;background:#1a1a26;color:#cfd0e0">Закрыть</button></div></div></div>';var w=document.createElement('div');w.innerHTML=html;document.body.appendChild(w.firstChild);document.getElementById('diagClose').onclick=function(){var o=document.getElementById('diagOv');if(o)o.remove();};document.getElementById('diagRetry').onclick=function(){var o=document.getElementById('diagOv');if(o)o.remove();retryN=0;if(current)beginPlay(current);};document.getElementById('diagOv').onclick=function(e){if(e.target.id==='diagOv')e.target.remove();};}
 function uiPlaying(){bufferingNow=false;retryN=0;netWasPlaying=true;widgetUpdate();setPlayIcon(true);try{bCover.classList.add('spin');}catch(e){}var _fb=fmtBadge(lastUrl||(current&&current.url));pState.innerHTML='<span class="bars"><span></span><span></span><span></span><span></span></span> в эфире'+(_fb?' <span style="opacity:.55;font-size:11px">'+_fb+'</span>':'');bStatus.innerHTML='<span class="live"></span> в эфире'+(_fb?' · '+_fb:'');render();}
-function uiPaused(){netWasPlaying=false;widgetUpdate();setPlayIcon(false);try{bCover.classList.remove('spin');}catch(e){}pState.innerHTML='<span class="live"></span> пауза';bStatus.innerHTML='<span class="live"></span> на паузе';render();}
+function uiPaused(){bufferingNow=false;netWasPlaying=false;widgetUpdate();setPlayIcon(false);try{bCover.classList.remove('spin');}catch(e){}pState.innerHTML='<span class="live"></span> пауза';bStatus.innerHTML='<span class="live"></span> на паузе';render();}
 function uiBuffering(){bufferingNow=true;pState.innerHTML='<span class="spinner" style="width:13px;height:13px;border-width:2px;margin:0"></span> буферизация…';bStatus.innerHTML='<span class="spinner" style="width:12px;height:12px;border-width:2px;margin:0"></span> буферизация…';}
 function uiError(){pState.innerHTML='⚠️ станция недоступна';bStatus.innerHTML='⚠️ станция недоступна, попробуй другую';setPlayIcon(false);}
-function uiErrorRetry(){setPlayIcon(false);try{logErr('play fail: '+(current?current.name:''));}catch(e){}pState.innerHTML='⚠️ станция недоступна';bStatus.innerHTML='⚠️ не удалось подключиться · <a href="#" id="reBtn" style="color:#22d3ee;text-decoration:underline">Повторить</a> · <a href="#" id="diagBtn" style="color:#9a9bb0">Диагностика</a>';var rb=document.getElementById('reBtn');if(rb){rb.onclick=function(e){e.preventDefault();retryN=0;if(current)beginPlay(current);};}var db=document.getElementById('diagBtn');if(db){db.onclick=function(e){e.preventDefault();showDiag();};}}
+function uiErrorRetry(){bufferingNow=false;setPlayIcon(false);try{logErr('play fail: '+(current?current.name:''));}catch(e){}pState.innerHTML='⚠️ станция недоступна';bStatus.innerHTML='⚠️ не удалось подключиться · <a href="#" id="reBtn" style="color:#22d3ee;text-decoration:underline">Повторить</a> · <a href="#" id="diagBtn" style="color:#9a9bb0">Диагностика</a>';var rb=document.getElementById('reBtn');if(rb){rb.onclick=function(e){e.preventDefault();retryN=0;if(current)beginPlay(current);};}var db=document.getElementById('diagBtn');if(db){db.onclick=function(e){e.preventDefault();showDiag();};}}
 function retryPlay(){
   var st=current; if(!st){return;}
   var P=nap();
@@ -774,22 +935,22 @@ function retryPlay(){
   }
   uiErrorRetry();
 }
-function beginPlay(st){
-  st._tried=false; retryN=0;
-  var P=nap();
-  if(P){
-    uiBuffering();
-    var go=function(u){ if(current===st){ lastUrl=u||''; P.playUrl({url:u||'',title:st.name,genre:st.genre||''}); try{P.setVolume({v:(volEl.value||80)/100});}catch(e){} } };
-    if((!st.url||st.url.length<6)&&st.q){ resolveStream(st).then(function(u){go(u);}); }
-    else { go(st.url); }
-    return;
-  }
-  lastUrl=st.url||'';
-  audio.src=st.url||'';
-  try{audio.preload=(BUFSEC>0?'auto':'none');}catch(e){}
-  audio.play().catch(function(){});
+async function beginPlay(st){
+ const id=++requestID;lastState='';alarmPlaying=false;
+ st._tried=false;retryN=0;nativePlaying=false;
+ const P=nap();uiBuffering();setPlayIcon(true);
+ try{
+  const u=chosenUrl(st)||safeUrl(await resolveStream(st));
+  if(current!==st||id!==requestID)return;
+  if(!u)throw Error('Нет адреса');
+  lastUrl=u;
+  if(!P){audio.src=u;await audio.play();return;}
+  const queue=JSON.stringify(currentList.filter(s=>safeUrl(s.url)).slice(0,200).map(s=>({name:s.name,url:chosenUrl(s),source:s.url,genre:s.genre||''})));
+  await P.playUrl({url:u,source:st.url||u,title:st.name,genre:st.genre||'',buffer:BUFSEC,queue,v:+volEl.value/100});
+ }catch(e){if(id===requestID){bufferingNow=false;uiErrorRetry();}}
 }
 (function(){
+
   function on(id,ev,fn){var e=document.getElementById(id);if(e)e.addEventListener(ev,fn);}
   function seg(id,attr,val){var s=document.getElementById(id);if(!s)return;s.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset[attr]===val);});}
   // буферизация
@@ -811,34 +972,248 @@ function beginPlay(st){
 
 /* ===== Эквалайзер ===== */
 function segSet(id,attr,val){var s=document.getElementById(id);if(s)s.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset[attr]===val);});}
-var EQON=false; try{EQON=localStorage.getItem('radio_eq_on')==='1';}catch(e){}
-var EQBANDS=null; try{EQBANDS=JSON.parse(localStorage.getItem('radio_eq_bands')||'null');}catch(e){}
-function eqApplyStored(){var P=nap();if(!P)return;P.eqEnable({on:EQON});if(EQBANDS&&EQBANDS.length){P.eqBands({levels:EQBANDS.join(',')});}}
-function buildEqUI(){
-  var pres=document.getElementById('eqPresets'),bandsEl=document.getElementById('eqBands'),hint=document.getElementById('eqHint');
-  if(!pres)return;
-  if(!EQINFO){pres.innerHTML='';bandsEl.innerHTML='';if(hint)hint.textContent='Эквалайзер доступен в приложении (не в браузере). Включите станцию.';segSet('segEq','e',EQON?'on':'off');return;}
-  if(hint)hint.textContent='';
-  var parts=EQINFO.split('|');var rng=(parts[0]||'0,0').split(',');var mn=+rng[0],mx=+rng[1];
-  var bands=parts[1]?parts[1].split(';').map(function(x){var a=x.split(',');return {f:+a[0],l:+a[1]};}):[];
-  var presets=parts[2]?parts[2].split(';'):[];
-  pres.innerHTML=presets.map(function(p,i){return '<button class="eqp" data-i="'+i+'">'+p+'</button>';}).join('');
-  pres.querySelectorAll('.eqp').forEach(function(b){b.addEventListener('click',function(){var P=nap();if(!P)return;EQON=true;segSet('segEq','e','on');try{localStorage.setItem('radio_eq_on','1');}catch(e){}P.eqEnable({on:true});P.eqPreset({idx:+b.dataset.i});});});
-  bandsEl.innerHTML=bands.map(function(bd,i){var hz=bd.f/1000;var lbl=hz>=1000?((Math.round(hz/100)/10)+' кГц'):(Math.round(hz)+' Гц');return '<div class="eqBand"><span class="hz">'+lbl+'</span><input type="range" min="'+mn+'" max="'+mx+'" value="'+bd.l+'" data-i="'+i+'"></div>';}).join('');
-  var inputs=bandsEl.querySelectorAll('input');
-  var _eqT=null;
-  function sendBands(){var P=nap();if(!P)return;var lv=[];inputs.forEach(function(inp){lv.push(inp.value);});EQBANDS=lv;P.eqBands({levels:lv.join(',')});}
-  function push(){if(!EQON){EQON=true;segSet('segEq','e','on');var sub=document.getElementById('eqSub');if(sub)sub.textContent='Включён';try{localStorage.setItem('radio_eq_on','1');}catch(e){}var _P=nap();if(_P)_P.eqEnable({on:true});}if(!_eqT){_eqT=setTimeout(function(){_eqT=null;sendBands();},90);}}
-  function commit(){if(_eqT){clearTimeout(_eqT);_eqT=null;}sendBands();try{localStorage.setItem('radio_eq_bands',JSON.stringify(EQBANDS));}catch(e){}}
-  inputs.forEach(function(inp){inp.addEventListener('input',push);inp.addEventListener('change',commit);});
-  segSet('segEq','e',EQON?'on':'off');var sub=document.getElementById('eqSub');if(sub)sub.textContent=EQON?'Включён':'Выключен';
+// The same seven band centers are used by RadioDSP on Android.
+const hzLabels=['63','160','400','1к','2,5к','6,3к','14к'];
+const presets={
+ 'Мощный бас':[6,4,1,-1,0,1,1],
+ 'Рок':[4,2,-1,-2,2,4,3],
+ 'Поп':[-1,1,2,3,2,1,2],
+ 'Вокал':[-4,-2,0,2,4,2,-1],
+ 'Электроника':[5,2,-1,-2,1,4,5],
+ 'Автомобиль':[2,0,-2,1,3,2,1]
+};
+const flat=()=>hzLabels.map(()=>0);
+function stored(key,fallback){
+ try{const item=JSON.parse(localStorage.getItem(key));return item==null?fallback:item;}catch(e){return fallback;}
 }
-(function(){
-  var rowEq=document.getElementById('rowEq');
-  if(rowEq)rowEq.addEventListener('click',function(){var p=document.getElementById('eqPanel');if(p){p.classList.add('show');buildEqUI();}});
-  var eqc=document.getElementById('eqClose');if(eqc)eqc.addEventListener('click',function(){var p=document.getElementById('eqPanel');if(p)p.classList.remove('show');});
-  var se=document.getElementById('segEq');if(se)se.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){EQON=(b.dataset.e==='on');segSet('segEq','e',EQON?'on':'off');try{localStorage.setItem('radio_eq_on',EQON?'1':'0');}catch(e){}var P=nap();if(P)P.eqEnable({on:EQON});var sub=document.getElementById('eqSub');if(sub)sub.textContent=EQON?'Включён':'Выключен';});});
-})();
+function persist(key,value){
+ try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){toast('Недостаточно места для настроек');return false;}
+}
+function migrateBands(old){
+ if(!Array.isArray(old)||old.length<2)return flat();
+ return hzLabels.map((_,k)=>{
+   const f=k*(old.length-1)/6,a=Math.floor(f),b=Math.ceil(f);
+   return Math.max(-12,Math.min(12,Math.round(((+old[a]||0)*(1-f+a)+(+old[b]||0)*(f-a))/100)));
+ });
+}
+let eqState=stored('plus_eq15',{on:stored('radio_eq_on',0)==1,values:migrateBands(stored('radio_eq_bands',[])),preset:''});
+let custom=stored('plus_my_eq',null);
+let eqJob;
+function eqSend(){
+ clearTimeout(eqJob);
+ const p=nap();
+ if(p?.equalizer)p.equalizer({on:!!eqState.on,levels:eqState.values.map(v=>v*100).join(',')}).catch(()=>toast('Эквалайзер недоступен'));
+}
+function updateEq(full){
+ segSet('segEq','e',eqState.on?'on':'off');
+ $('eqSub').textContent=eqState.on?(eqState.preset||'Вручную'):'Выключен';
+ $('eqQuick').classList.toggle('chosen',!!eqState.on);
+ $('eqHint').textContent='Усиление в дБ · частота в Гц. Настройки сохраняются автоматически и не меняют звук будильника.';
+ if(full){
+  $('eqPresets').innerHTML=Object.keys(presets).concat(custom?['Мой звук']:[]).map(name=>'<button class="eqp" data-profile="'+name+'">'+name+'</button>').join('');
+  $('eqBands').innerHTML=hzLabels.map((label,k)=>'<label class="rail"><output></output><span><input aria-label="'+label+' Гц" type="range" min="-12" max="12" step="1" value="'+eqState.values[k]+'" data-band="'+k+'"></span><b>'+label+'</b></label>').join('');
+ }
+ $('eqPresets').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.profile===eqState.preset));
+ $('eqBands').querySelectorAll('input').forEach((input,k)=>{
+  const v=eqState.values[k];input.value=v;
+  input.style.setProperty('--pos',(v+12)/24*100+'%');
+  input.closest('label').querySelector('output').textContent=(v>0?'+':'')+v;
+ });
+}
+function commitEq(immediate=true){
+ persist('plus_eq15',eqState);updateEq(false);
+ if(immediate)eqSend();else {clearTimeout(eqJob);eqJob=setTimeout(eqSend,50);}
+}
+function showEq(){updateEq(true);$('eqPanel').classList.add('show');}
+$('eqQuick').onclick=$('rowEq').onclick=showEq;
+$('eqClose').onclick=()=>{$('eqPanel').classList.remove('show');eqSend();};
+$('segEq').onclick=e=>{if(e.target.dataset.e){eqState.on=e.target.dataset.e==='on';commitEq();}};
+$('eqPresets').onclick=e=>{
+ const name=e.target.dataset.profile;if(!name)return;
+ eqState={on:true,values:[...(name==='Мой звук'?custom:presets[name])],preset:name};commitEq();
+};
+$('eqBands').oninput=e=>{
+ const k=e.target.dataset.band;if(k===undefined)return;
+ eqState.values[+k]=+e.target.value;eqState.preset='';eqState.on=true;commitEq(false);
+};
+$('eqBands').onchange=()=>commitEq();
+$('eqReset').onclick=()=>{eqState={on:false,preset:'',values:flat()};commitEq();};
+$('eqSave').onclick=()=>{
+ custom=[...eqState.values];if(!persist('plus_my_eq',custom))return;
+ eqState.preset='Мой звук';updateEq(true);commitEq();toast('Профиль «Мой звук» сохранён');
+};
+eqSend();updateEq(true);
+
+// Animate the decoded audio only while the player is visible.
+$('spectrum').innerHTML='<i></i>'.repeat(28);
+let sampling=false;
+setInterval(async()=>{
+ if(sampling||document.hidden||!big.classList.contains('show')||$('eqPanel').classList.contains('show'))return;
+ const view=$('spectrum');view.hidden=!nativePlaying||alarmPlaying;
+ if(view.hidden||!nap()?.spectrum)return;
+ sampling=true;
+ try{
+  const result=await nap().spectrum();
+  const values=(result.bars||'').split(',');
+  view.querySelectorAll('i').forEach((bar,k)=>bar.style.transform='scaleY('+Math.max(.06,(+values[k]||0)/100)+')');
+ }catch(e){view.hidden=true;}finally{sampling=false;}
+},85);
+let gesture;
+$('artSwipe').addEventListener('touchstart',e=>{gesture=e.touches.length===1?e.touches[0]:null;},{passive:true});
+$('artSwipe').addEventListener('touchend',e=>{
+ if(!gesture||alarmPlaying)return;
+ const dx=e.changedTouches[0].clientX-gesture.clientX,dy=e.changedTouches[0].clientY-gesture.clientY;gesture=null;
+ if(Math.abs(dx)>55&&Math.abs(dx)>1.6*Math.abs(dy))skip(dx<0?1:-1);
+},{passive:true});
+$('customTimer').onclick=()=>{$('sleepForm').hidden=!$('sleepForm').hidden;if(!$('sleepForm').hidden)$('sleepMinutes').focus();};
+$('sleepForm').onsubmit=e=>{
+ e.preventDefault();const n=Number($('sleepMinutes').value);
+ if(!Number.isInteger(n)||n<1||n>720){toast('Укажите от 1 до 720 минут');return;}
+ $('sleepMinutes').blur();$('sleepForm').hidden=true;setSleep(n);
+};
+$('later').onclick=async()=>{
+ try{await alarmAPI().snooze();toast('Будильник отложен на 5 минут');refreshNative();}
+ catch(e){toast('Не удалось отложить сигнал');}
+};
+$('cancelNap').onclick=async()=>{try{reflectAlarm(await alarmAPI().cancelNap());toast('Повтор отменён');}catch(e){toast('Не удалось отменить повтор');}};
+$('stopWake').onclick=()=>nap().pause();
+const weekday=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+let dayMask=127,repeatMode='daily';
+function paintDays(){
+ segSet('segRepeat','r',repeatMode);
+ $('weekdays').hidden=repeatMode!=='days';
+ $('weekdays').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',!!(dayMask&(1<<k))));
+}
+$('weekdays').innerHTML=weekday.map((s,k)=>'<button data-day="'+k+'">'+s+'</button>').join('');
+$('weekdays').onclick=e=>{
+ if(e.target.dataset.day===undefined)return;
+ dayMask^=1<<Number(e.target.dataset.day);alarmEdit=true;paintDays();
+};
+$('wakeFade').onchange=()=>alarmEdit=true;
+function formatDays(mask){return mask===127?'ежедневно':!mask?'один раз':weekday.filter((s,k)=>mask&(1<<k)).join(', ');}
+
+// Alternative streams are offered only when the station provides a choice.
+let qualityPrefs=stored('plus_quality',{}),qualitySeq=0;
+function chosenUrl(st){return safeUrl(qualityPrefs[skey(st)])||safeUrl(st.url);}
+function streamLabel(url){
+ const match=url.match(/(32|48|64|96|128|160|192|256|320)(?:k(?:bps)?|[.\-/]|$)/i);
+ return (match?match[1]+' кбит/с ':'')+(/aac/i.test(url)?'AAC':/mp3/i.test(url)?'MP3':/m3u8/i.test(url)?'HLS':'');
+}
+async function choices(st){
+ const list=new Map(),add=(url,label)=>{if(safeUrl(url)&&!list.has(url))list.set(url,label||streamLabel(url)||'Вариант '+(list.size+1));};
+ add(st.url,'Основной · '+(streamLabel(st.url)||'Авто'));
+ const cfg=recCfg(st);
+ if(cfg){
+   const arr=await loadRecArr();
+   const channel=arr?.find(s=>cfg.pfx.includes((s.prefix||'').toLowerCase())||Object.values(s).includes(st.url));
+   if(channel)for(const [key,val] of Object.entries(channel)){
+     if(/^stream/i.test(key)&&safeUrl(val))add(val,streamLabel(val)||key.replace(/stream_?/i,'').toUpperCase());
+   }
+ }
+ if(/\.m3u8(\?|$)/i.test(st.url)){
+   try{
+    const reply=await window.Capacitor.Plugins.CapacitorHttp.request({url:st.url,method:'GET',responseType:'text',connectTimeout:4000,readTimeout:5000});
+    const rows=String(reply.data).split(/\r?\n/);
+    rows.forEach((v,k)=>{
+      const m=v.match(/^#EXT-X-STREAM-INF:.*?BANDWIDTH=(\d+)/);
+      if(m&&rows[k+1]&&!rows[k+1].startsWith('#'))add(new URL(rows[k+1].trim(),st.url).href,Math.round(+m[1]/1000)+' кбит/с');
+    });
+   }catch(e){}
+ }
+ if(/\.somafm\.com\//.test(st.url)){
+  try{
+   const id=st.url.split('/').pop().split('-')[0];
+   const channel=(await recGet('https://somafm.com/channels.json'))?.channels?.find(c=>c.id===id);
+   for(const option of (channel?.playlists||[])){
+    if(!/^https:\/\/(www\.)?somafm\.com\/.+\.pls$/.test(option.url))continue;
+    const r=await window.Capacitor.Plugins.CapacitorHttp.request({url:option.url,method:'GET',responseType:'text',readTimeout:4000,connectTimeout:4000});
+    const direct=String(r.data).match(/^File1=(https?:[^\s]+)/im)?.[1];
+    if(direct)add(direct,streamLabel(direct)||option.quality);
+   }
+  }catch(e){}
+ }
+ for(const v of (Array.isArray(st.streams)?st.streams:[]))add(v.url||v,v.bitrate?v.bitrate+' кбит/с':'');
+ return list;
+}
+async function qualityMenu(st){
+ const seq=++qualitySeq,sel=$('quality');sel.hidden=true;
+ if(!st?.url||alarmPlaying)return;
+ try{
+  const list=await choices(st);
+  if(seq!==qualitySeq||current!==st)return;
+  if(!list.has(chosenUrl(st))&&chosenUrl(st))list.set(chosenUrl(st),'Сохранённый поток');
+  if(list.size<2)return;
+  sel.replaceChildren();list.forEach((name,u)=>sel.add(new Option(name,u)));sel.value=chosenUrl(st);sel.hidden=false;
+ }catch(e){}
+}
+$('quality').onchange=()=>{
+ if(!current||alarmPlaying)return;
+ qualityPrefs[skey(current)]=$('quality').value;persist('plus_quality',qualityPrefs);
+ if(nativePlaying||bufferingNow)beginPlay(current);else toast('Качество сохранено');
+};
+
+function saveOrder(from,to){
+ const fav=loadFavs();
+ if(from===to||from<0||to<0||from>=fav.length||to>=fav.length)return;
+ fav.splice(to,0,fav.splice(from,1)[0]);
+ if(saveFavs(fav)){currentList=fav;render();refreshStations();syncFav();}
+}
+function bindOrder(){
+ const cards=Array.from(listEl.querySelectorAll('.station'));
+ cards.forEach((card,from)=>{
+  const handle=card.querySelector('.dragFav');if(!handle)return;
+  let to=from;
+  handle.onpointerdown=e=>{
+    e.preventDefault();e.stopPropagation();handle.setPointerCapture(e.pointerId);to=from;
+    card.classList.add('sorting');haptic(12);
+  };
+  handle.onpointermove=e=>{
+    if(!handle.hasPointerCapture(e.pointerId))return;
+    if(e.clientY<90)window.scrollBy(0,-14);else if(e.clientY>innerHeight-100)window.scrollBy(0,14);
+    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.station');
+    if(cards.includes(target)){to=cards.indexOf(target);cards.forEach((s,i)=>s.classList.toggle('target',i===to&&to!==from));}
+  };
+  handle.onpointerup=e=>{
+    if(!handle.hasPointerCapture(e.pointerId))return;
+    handle.releasePointerCapture(e.pointerId);
+    cards.forEach(s=>s.classList.remove('sorting','target'));saveOrder(from,to);
+  };
+  handle.onpointercancel=()=>cards.forEach(s=>s.classList.remove('sorting','target'));
+  handle.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp')saveOrder(from,from+(e.key==='ArrowUp'?-1:1));};
+ });
+}
+function packFavs(){
+ const stations=loadFavs().map(s=>({name:s.name,url:safeUrl(s.url)||safeUrl(cachedStream(s.name))||'',genre:s.genre||'',q:s.q||''}));
+ return JSON.stringify({format:'RadioPlus-1',stations},null,2);
+}
+function mergeFavs(json){
+ const backup=JSON.parse(json);
+ if(backup.format!=='RadioPlus-1'||!Array.isArray(backup.stations)||backup.stations.length>5000)throw Error();
+ const next=loadFavs(),seen=new Set(next.map(skey));let count=0;
+ for(const entry of backup.stations){
+  if(!entry||typeof entry.name!=='string'||!entry.name.trim()||entry.name.length>240)continue;
+  const name=entry.name.trim(),url=safeUrl(entry.url);
+  const local=RUSSIAN.concat(FEATURED).find(t=>t.name===name&&(t.url===url||!t.url));
+  if(!local&&(!url||url.length>4096))continue;
+  const s=local||{name,url,genre:String(entry.genre||'').slice(0,160)};
+  if(!seen.has(skey(s))){next.push(s);seen.add(skey(s));count++;}
+ }
+ if(count&&!saveFavs(next))throw Error();
+ return count;
+}
+$('backupFav').onclick=async()=>{
+ if(!loadFavs().length){toast('Сначала добавьте станции в избранное');return;}
+ try{if((await nap().saveList({data:packFavs()})).ok)toast('Избранное сохранено в файл');}
+ catch(e){toast('Не удалось сохранить файл');}
+};
+$('restoreFav').onclick=async()=>{
+ try{const r=await nap().loadList();if(r.cancel)return;
+ const n=mergeFavs(r.data);render();refreshStations();syncFav();
+ if(activeTab==='favs')currentList=loadFavs();
+ toast(n?'Добавлено станций · '+n:'Новых станций нет');}
+ catch(e){toast('Выберите файл избранного Радио');}
+};
+
 
 </script>
 </body>
