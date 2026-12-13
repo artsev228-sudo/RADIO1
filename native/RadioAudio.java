@@ -17,10 +17,25 @@ final class RadioAudio extends BaseAudioProcessor {
         engine=f.channelCount>0&&f.sampleRate>0?new RadioDSP(f.sampleRate,f.channelCount):null;
     }
     @Override public void queueInput(ByteBuffer input){
+        // ExoPlayer can pass its shared EMPTY_BUFFER when polling for output.
+        // replaceOutputBuffer(0) may return that very same instance.
+        if(!input.hasRemaining())return;
         ByteBuffer output=replaceOutputBuffer(input.remaining());
         RadioDSP processor=engine;
         if(processor==null)output.put(input);
-        else processor.process(input,output,levels,android.os.SystemClock.elapsedRealtime()<visualUntil);
+        else{
+            int start=input.position();
+            try{
+                processor.process(input,output,levels,android.os.SystemClock.elapsedRealtime()<visualUntil);
+            }catch(RuntimeException error){
+                // Preserve uninterrupted playback if an effect fails mid-block.
+                android.util.Log.w("RadioAudio","Bypassing effects until next flush",error);
+                engine=null;
+                input.position(start);
+                output.clear();
+                output.put(input);
+            }
+        }
         output.flip();
     }
     DefaultRenderersFactory factory(Context context){

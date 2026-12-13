@@ -71,6 +71,7 @@ final class RadioDSP {
         spectrum=bars.toString();
     }
     void process(ByteBuffer input,ByteBuffer output,String levels,boolean display){
+        if(!input.hasRemaining())return;
         configure(levels);
         if(filters.length==0&&!display){output.put(input);return;}
         input.order(ByteOrder.LITTLE_ENDIAN);output.order(ByteOrder.LITTLE_ENDIAN);

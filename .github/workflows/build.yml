@@ -27,6 +27,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Test empty audio buffers and PCM processing
+        run: |
+          javac -encoding UTF-8 -d "$RUNNER_TEMP/radio-tests" native/RadioDSP.java tests/EmptyAudioTest.java
+          java -cp "$RUNNER_TEMP/radio-tests" com.bobik.radio.EmptyAudioTest
       - name: Prepare Android project
         run: |
           npm install --no-audit --no-fund
@@ -39,9 +43,9 @@ jobs:
           import re, xml.etree.ElementTree as ET
           path=Path('android/app/build.gradle')
           text=path.read_text()
-          text,n=re.subn(r'versionCode +[0-9]+','versionCode 16',text)
+          text,n=re.subn(r'versionCode +[0-9]+','versionCode 17',text)
           assert n==1
-          text,n=re.subn(r'versionName +"[^"]+"','versionName "1.5.0"',text)
+          text,n=re.subn(r'versionName +"[^"]+"','versionName "1.5.1"',text)
           assert n==1
           path.write_text(text+'''
           dependencies {
@@ -84,7 +88,7 @@ jobs:
           data=(pathlib.Path(os.environ["RUNNER_TEMP"])/"radio-package.txt").read_text()
           line=next(l for l in data.splitlines() if l.startswith('package:'))
           meta=dict(re.findall(r"(\w+)='([^']+)'",line))
-          for k,v in [('name','com.bobik.radio'),('versionCode','16'),('versionName','1.5.0')]:
+          for k,v in [('name','com.bobik.radio'),('versionCode','17'),('versionName','1.5.1')]:
               if meta.get(k)!=v:
                   print(f'::error::Unexpected {k} in {line}')
                   raise SystemExit(1)
@@ -104,11 +108,11 @@ jobs:
           trap 'rm -f -- "$key"' EXIT
           printf '%s' "$KS" | base64 --decode > "$key"
           export KEYPASS="${KEYPASS:-$STOREPASS}"
-          "$TOOLS/apksigner" sign --ks "$key" --ks-key-alias "$ALIAS" --ks-pass env:STOREPASS --key-pass env:KEYPASS --v4-signing-enabled false --out Radio-RuStore-1.5.0.apk aligned.apk
+          "$TOOLS/apksigner" sign --ks "$key" --ks-key-alias "$ALIAS" --ks-pass env:STOREPASS --key-pass env:KEYPASS --v4-signing-enabled false --out Radio-RuStore-1.5.1.apk aligned.apk
       - name: Verify original signing certificate
         run: |
           set -eu
-          apk=Radio-RuStore-1.5.0.apk
+          apk=Radio-RuStore-1.5.1.apk
           "$TOOLS/apksigner" verify --verbose --print-certs "$apk" > "$RUNNER_TEMP/radio-verification.txt"
           expected=01d463156e060c616f2575a40abf22f2d55f62e7ca0a55c6c5447b47572846da
           actual=$(awk '/certificate SHA-256 digest:/ {print $NF; exit}' "$RUNNER_TEMP/radio-verification.txt")
@@ -119,12 +123,12 @@ jobs:
           echo "::notice::Verified original certificate $actual"
       - name: Verify signed APK alignment
         run: |
-          "$TOOLS/zipalign" -c 4 Radio-RuStore-1.5.0.apk
-          echo "::notice::$(sha256sum Radio-RuStore-1.5.0.apk)"
+          "$TOOLS/zipalign" -c 4 Radio-RuStore-1.5.1.apk
+          echo "::notice::$(sha256sum Radio-RuStore-1.5.1.apk)"
       - name: Upload signed release only
         uses: actions/upload-artifact@v4
         with:
           name: Radio-APK
-          path: Radio-RuStore-1.5.0.apk
+          path: Radio-RuStore-1.5.1.apk
           if-no-files-found: error
           retention-days: 30
